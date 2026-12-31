@@ -380,7 +380,7 @@ function initStickyCta() {
    recharger la page ne relance pas le compte à rebours. À zéro, le tarif
    normal et son lien de paiement reviennent d'eux-mêmes. Sans JavaScript,
    la page affiche le tarif normal. */
-const FIN_PROMO = new Date('2027-01-01T18:00:00+01:00').getTime();
+const FIN_PROMO = new Date('2027-01-01T17:16:00+01:00').getTime();
 
 function initPromo() {
   const promo = document.querySelectorAll('[data-promo]');
@@ -390,6 +390,8 @@ function initPromo() {
   const afficher = (active) => {
     promo.forEach((el) => { el.hidden = !active; });
     horsPromo.forEach((el) => { el.hidden = active; });
+    // Sur mobile, garde la barre fixe à l'écran pendant l'offre (vente.css).
+    document.querySelector('.sticky-cta')?.classList.toggle('is-promo', active);
   };
 
   const ecrire = (selecteur, valeur) => {

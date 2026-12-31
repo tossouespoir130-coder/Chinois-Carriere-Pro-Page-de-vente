@@ -213,8 +213,8 @@ button, input { font-family: inherit; }
   margin: 0 auto;
 }
 
-/* ==================== PROMO (BANDEAU ET COMPTE À REBOURS) ==================== */
-/* Prioritaire sur les display des composants (.btn, .promo-bar…) */
+/* ==================== PROMO (COMPTE À REBOURS DE LA BARRE FIXE) ==================== */
+/* Prioritaire sur les display des composants (.btn, .sticky-promo…) */
 [data-promo][hidden], [data-hors-promo][hidden] { display: none !important; }
 
 .sr-only {
@@ -226,19 +226,9 @@ button, input { font-family: inherit; }
   white-space: nowrap;
 }
 
-.promo-bar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px 24px;
-  padding: 10px 20px;
-  background: var(--color-black);
-  color: var(--text-white);
-  text-align: center;
-  text-decoration: none;
-  font-size: 0.95rem;
-  line-height: 1.4;
-}
+.sticky-promo { display: flex; align-items: center; gap: 12px; }
+.promo-hat { width: 42px; height: 35px; flex-shrink: 0; }
+.promo-label { font-family: var(--font-heading); font-weight: 800; color: var(--text-title); white-space: nowrap; }
 
 .promo-timer { display: inline-flex; justify-content: center; gap: 8px; flex-shrink: 0; }
 
@@ -262,23 +252,6 @@ button, input { font-family: inherit; }
 }
 
 .promo-unit small { font-size: 0.68rem; line-height: 1.2; }
-
-.promo-box { max-width: 840px; margin: 0 auto 36px; text-align: center; }
-
-.promo-box-title {
-  font-family: var(--font-heading);
-  font-size: clamp(1.15rem, 4.6vw, 1.45rem);
-  font-weight: 800;
-  color: var(--color-blue);
-  margin-bottom: 6px;
-}
-
-.promo-box-text { color: var(--text-body); margin-bottom: 16px; }
-
-.promo-box .promo-timer { gap: 12px; }
-.promo-box .promo-unit { min-width: 82px; padding: 10px 8px; border-radius: var(--radius-md); }
-.promo-box .promo-unit strong { font-size: 2rem; }
-.promo-box .promo-unit small { font-size: 0.8rem; }
 
 /* ==================== BANNIÈRE D'EN-TÊTE ==================== */
 .top-banner { width: 100%; background: var(--color-white); }
@@ -1221,8 +1194,6 @@ button, input { font-family: inherit; }
 }
 
 @media (max-width: 768px) {
-  .promo-bar { flex-direction: column; padding: 10px 14px; font-size: 0.88rem; }
-  .promo-box { margin-bottom: 30px; }
   .hero-section { padding: 32px 0 28px; }
   .audience-section { padding: 30px 0 48px; }
   .goals-section { padding: 0 0 48px; }
@@ -1247,6 +1218,20 @@ button, input { font-family: inherit; }
     transform: none;
     pointer-events: auto;
   }
+
+  /* Pendant la promo, le compte à rebours reste à l'écran en permanence :
+     logo + compteur à l'arrivée, puis compteur + bouton une fois le bouton
+     de l'accroche dépassé. */
+  .sticky-cta.is-promo { transform: none; pointer-events: auto; }
+  .sticky-cta.is-promo:not(.is-visible) .sticky-cta-logo { display: block; }
+  .sticky-cta.is-promo:not(.is-visible) .btn { display: none; }
+  .sticky-cta.is-promo .sticky-cta-inner { gap: 10px; }
+  .sticky-cta.is-promo .btn { width: auto; flex: 1; min-width: 0; padding: 12px 10px; font-size: 0.95rem; line-height: 1.2; }
+  .promo-label { display: none; }
+  .sticky-promo { gap: 6px; }
+  .promo-hat { width: 32px; height: 27px; }
+  .promo-timer { gap: 4px; }
+  .promo-unit { min-width: 38px; padding: 5px 3px; }
 
   @media (prefers-reduced-motion: reduce) {
     .sticky-cta { transition: none; }
