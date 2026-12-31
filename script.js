@@ -403,11 +403,31 @@ function initPromo() {
   };
 
   let minuterie = null;
+  let releve = null;
+
+  // Nombre réel de places, lu dans Chariow par api/places.js. Lot épuisé : le
+  // tarif normal revient ; si le stock est relancé, l'offre réapparaît.
+  // Nombre indisponible : le texte écrit dans la page reste affiché.
+  const lirePlaces = async () => {
+    try {
+      const reponse = await fetch('/api/places');
+      if (!reponse.ok) return;
+      const { restantes } = await reponse.json();
+      if (!Number.isInteger(restantes) || Date.now() >= FIN_PROMO) return;
+      afficher(restantes > 0);
+      const pluriel = restantes > 1 ? 's' : '';
+      const texte = restantes >= 25
+        ? `${restantes} places disponibles`
+        : `Plus que ${restantes} place${pluriel}`;
+      document.querySelectorAll('[data-places]').forEach((el) => { el.textContent = texte; });
+    } catch (erreur) { /* réseau coupé : on garde l'affichage en cours */ }
+  };
 
   const actualiser = () => {
     const reste = Math.ceil((FIN_PROMO - Date.now()) / 1000);
     if (reste <= 0) {
       clearInterval(minuterie);
+      clearInterval(releve);
       afficher(false);
       return;
     }
@@ -420,4 +440,6 @@ function initPromo() {
   afficher(true);
   minuterie = setInterval(actualiser, 1000);
   actualiser();
+  releve = setInterval(lirePlaces, 30000);
+  lirePlaces();
 }

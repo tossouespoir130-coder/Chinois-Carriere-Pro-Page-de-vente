@@ -47,6 +47,8 @@ python3 -m http.server 8000   # http://localhost:8000
 
 - **The sticky CTA is fixed at every screen size.** `.site-footer` carries `padding-bottom: 104px` to clear it. That clearance must live on the footer's own `padding` shorthand — an earlier separate `padding-bottom` rule was silently overridden by it.
 
+- **The New Year promo is time- and stock-bound.** `initPromo` swaps `[data-promo]` / `[data-hors-promo]` elements until `FIN_PROMO`. `api/places.js` (Vercel function, needs `CHARIOW_API_KEY`) returns the real remaining stock of the 100 000 FCFA product; at 0 the normal price comes back, and raising the stock in Chariow reopens the offer. Without the function (local server), the static "Offre limitée à 25 places" text stays.
+
 - **Responsive overrides are centralized** at the bottom of each stylesheet, not next to the components.
 
 - `masterclass.html` has 4 carousel slides but only 3 dots; its footer legal links (`#mentions`, `#confidentialite`, `#cgv`) resolve to nothing.
