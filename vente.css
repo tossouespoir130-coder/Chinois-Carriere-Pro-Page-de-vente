@@ -213,6 +213,73 @@ button, input { font-family: inherit; }
   margin: 0 auto;
 }
 
+/* ==================== PROMO (BANDEAU ET COMPTE À REBOURS) ==================== */
+/* Prioritaire sur les display des composants (.btn, .promo-bar…) */
+[data-promo][hidden], [data-hors-promo][hidden] { display: none !important; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.promo-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 24px;
+  padding: 10px 20px;
+  background: var(--color-black);
+  color: var(--text-white);
+  text-align: center;
+  text-decoration: none;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.promo-timer { display: inline-flex; justify-content: center; gap: 8px; flex-shrink: 0; }
+
+.promo-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 52px;
+  padding: 5px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--color-blue);
+  color: var(--text-white);
+}
+
+.promo-unit strong {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.promo-unit small { font-size: 0.68rem; line-height: 1.2; }
+
+.promo-box { max-width: 840px; margin: 0 auto 36px; text-align: center; }
+
+.promo-box-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.15rem, 4.6vw, 1.45rem);
+  font-weight: 800;
+  color: var(--color-blue);
+  margin-bottom: 6px;
+}
+
+.promo-box-text { color: var(--text-body); margin-bottom: 16px; }
+
+.promo-box .promo-timer { gap: 12px; }
+.promo-box .promo-unit { min-width: 82px; padding: 10px 8px; border-radius: var(--radius-md); }
+.promo-box .promo-unit strong { font-size: 2rem; }
+.promo-box .promo-unit small { font-size: 0.8rem; }
+
 /* ==================== BANNIÈRE D'EN-TÊTE ==================== */
 .top-banner { width: 100%; background: var(--color-white); }
 
@@ -842,6 +909,14 @@ button, input { font-family: inherit; }
 
 .price-card.is-featured .price-amount { color: var(--text-white); }
 
+.price-old {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.86);
+  margin-bottom: 4px;
+}
+
 .price-currency { font-size: 0.46em; font-weight: 800; }
 .price-times { font-size: 0.52em; font-weight: 800; }
 
@@ -1146,6 +1221,8 @@ button, input { font-family: inherit; }
 }
 
 @media (max-width: 768px) {
+  .promo-bar { flex-direction: column; padding: 10px 14px; font-size: 0.88rem; }
+  .promo-box { margin-bottom: 30px; }
   .hero-section { padding: 32px 0 28px; }
   .audience-section { padding: 30px 0 48px; }
   .goals-section { padding: 0 0 48px; }

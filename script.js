@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initIncludes();
   initAnchors();
   initStickyCta();
+  initPromo();
 });
 
 /* ==================== 1. TICKER DYNAMIQUE (3.2s) ==================== */
@@ -372,4 +373,47 @@ function initStickyCta() {
   }, { threshold: 0 });
 
   observateur.observe(repere);
+}
+
+/* ==================== 12. PROMO DE FIN D'ANNÉE ==================== */
+/* Échéance fixe, identique pour tous les visiteurs (+01:00 = heure du Bénin) :
+   recharger la page ne relance pas le compte à rebours. À zéro, le tarif
+   normal et son lien de paiement reviennent d'eux-mêmes. Sans JavaScript,
+   la page affiche le tarif normal. */
+const FIN_PROMO = new Date('2027-01-01T18:00:00+01:00').getTime();
+
+function initPromo() {
+  const promo = document.querySelectorAll('[data-promo]');
+  if (!promo.length) return;
+  const horsPromo = document.querySelectorAll('[data-hors-promo]');
+
+  const afficher = (active) => {
+    promo.forEach((el) => { el.hidden = !active; });
+    horsPromo.forEach((el) => { el.hidden = active; });
+  };
+
+  const ecrire = (selecteur, valeur) => {
+    document.querySelectorAll(selecteur).forEach((el) => {
+      el.textContent = String(valeur).padStart(2, '0');
+    });
+  };
+
+  let minuterie = null;
+
+  const actualiser = () => {
+    const reste = Math.ceil((FIN_PROMO - Date.now()) / 1000);
+    if (reste <= 0) {
+      clearInterval(minuterie);
+      afficher(false);
+      return;
+    }
+    ecrire('[data-promo-h]', Math.floor(reste / 3600));
+    ecrire('[data-promo-m]', Math.floor((reste % 3600) / 60));
+    ecrire('[data-promo-s]', reste % 60);
+  };
+
+  if (FIN_PROMO <= Date.now()) return;
+  afficher(true);
+  minuterie = setInterval(actualiser, 1000);
+  actualiser();
 }

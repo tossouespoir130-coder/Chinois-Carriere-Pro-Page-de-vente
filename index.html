@@ -20,6 +20,18 @@
 </head>
 <body>
 
+  <!-- ==================== BANDEAU PROMO ==================== -->
+  <!-- Les éléments [data-promo] sont affichés par initPromo (script.js) tant que
+       l'offre court ; ensuite les éléments [data-hors-promo] reprennent la place. -->
+  <a class="promo-bar" href="#tarifs" data-promo hidden>
+    <span class="promo-bar-text"><strong>Réduction de Noël et du Nouvel An</strong> : 100 000 FCFA au lieu de 150 000</span>
+    <span class="promo-timer" role="timer" aria-label="Temps restant avant la fin de la réduction">
+      <span class="promo-unit"><strong data-promo-h>00</strong><small>heures</small></span>
+      <span class="promo-unit"><strong data-promo-m>00</strong><small>min</small></span>
+      <span class="promo-unit"><strong data-promo-s>00</strong><small>sec</small></span>
+    </span>
+  </a>
+
   <!-- ==================== BANNIÈRE D'EN-TÊTE ==================== -->
   <div class="top-banner">
     <img src="assets/banniere-1600.jpg"
@@ -301,14 +313,31 @@
           <h2 class="section-title">Choisis ta formule et commence</h2>
         </div>
 
+        <div class="promo-box" data-promo hidden>
+          <p class="promo-box-title">🎄 Réduction de Noël et du Nouvel An</p>
+          <p class="promo-box-text">Le programme complet à 100 000 FCFA au lieu de 150 000, en une fois. L'offre se termine dans :</p>
+          <div class="promo-timer" role="timer" aria-label="Temps restant avant la fin de la réduction">
+            <span class="promo-unit"><strong data-promo-h>00</strong><small>heures</small></span>
+            <span class="promo-unit"><strong data-promo-m>00</strong><small>min</small></span>
+            <span class="promo-unit"><strong data-promo-s>00</strong><small>sec</small></span>
+          </div>
+        </div>
+
         <div class="pricing-grid">
 
           <div class="price-card is-featured">
-            <div class="price-badge">RECOMMANDÉ</div>
+            <div class="price-badge" data-hors-promo>RECOMMANDÉ</div>
+            <div class="price-badge" data-promo hidden>RÉDUCTION DE NOËL</div>
             <div class="price-plan">En une fois</div>
-            <div class="price-amount">150 000 <span class="price-currency">FCFA</span></div>
-            <div class="price-note">Paiement unique · accès complet</div>
-            <a class="btn btn-primary btn-price"
+            <div class="price-old" data-promo hidden><span class="sr-only">Au lieu de </span><s>150 000 FCFA</s></div>
+            <div class="price-amount" data-promo hidden>100 000 <span class="price-currency">FCFA</span></div>
+            <div class="price-amount" data-hors-promo>150 000 <span class="price-currency">FCFA</span></div>
+            <div class="price-note">Paiement unique · accès complet<span data-promo hidden><br>Tu économises 50 000 FCFA</span></div>
+            <a class="btn btn-primary btn-price" data-promo hidden
+               href="https://espoirchinois.mychariow.shop/prd_rm5sq8o3/checkout">
+              <span>Je profite de la réduction</span>
+            </a>
+            <a class="btn btn-primary btn-price" data-hors-promo
                href="https://espoirchinois.mychariow.shop/chinoiscarriere/checkout">
               <span>Je m'inscris</span>
             </a>
