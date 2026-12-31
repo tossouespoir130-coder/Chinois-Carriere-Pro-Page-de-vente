@@ -917,11 +917,14 @@ button, input { font-family: inherit; }
 
 .price-card.is-featured .price-note { color: rgba(255, 255, 255, 0.8); }
 
-/* Carte moins remplie que sa voisine : son contenu reste groupé et centré */
-.price-card.is-outline { justify-content: center; }
+/* Carte moins remplie que sa voisine : bouton en bas, aligné sur celui de la
+   carte bleue, et textes centrés dans l'espace au-dessus. */
+.price-card.is-outline .price-plan { margin-top: auto; }
 .price-card.is-outline .price-note { flex-grow: 0; }
 
 .btn-price { width: 100%; padding: 16px 20px; font-size: 1.05rem; }
+/* 2 px de moins en haut et en bas : compense la bordure, même hauteur que l'autre */
+.price-card.is-outline .btn-price { margin-top: auto; padding-block: 14px; }
 
 /* Sur la carte bleue, le bouton s'inverse pour rester lisible */
 .price-card.is-featured .btn-price {
