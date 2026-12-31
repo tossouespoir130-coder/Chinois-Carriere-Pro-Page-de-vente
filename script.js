@@ -370,7 +370,9 @@ function initStickyCta() {
     const e = entrees[0];
     // Visible seulement une fois le repère dépassé vers le haut.
     barre.classList.toggle('is-visible', !e.isIntersecting && e.boundingClientRect.top < 0);
-  }, { threshold: 0 });
+  // Marge basse immense : le repère ne « sort » que par le haut. Un saut direct
+  // vers les tarifs est ainsi détecté même s'il n'a jamais été à l'écran.
+  }, { threshold: 0, rootMargin: '0px 0px 100000px 0px' });
 
   observateur.observe(repere);
 }

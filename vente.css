@@ -1180,6 +1180,7 @@ button, input { font-family: inherit; }
 
 /* ==================== RESPONSIVE ==================== */
 @media (max-width: 992px) {
+  .promo-label { display: none; }   /* laisse le bouton de la barre sur une ligne */
   .audience-grid { grid-template-columns: 1fr; }
   .lessons-grid { grid-template-columns: 1fr; }
 
@@ -1227,7 +1228,6 @@ button, input { font-family: inherit; }
   .sticky-cta.is-promo:not(.is-visible) .btn { display: none; }
   .sticky-cta.is-promo .sticky-cta-inner { gap: 10px; }
   .sticky-cta.is-promo .btn { width: auto; flex: 1; min-width: 0; padding: 12px 10px; font-size: 0.95rem; line-height: 1.2; }
-  .promo-label { display: none; }
   .sticky-promo { gap: 6px; }
   .promo-hat { width: 32px; height: 27px; }
   .promo-timer { gap: 4px; }
