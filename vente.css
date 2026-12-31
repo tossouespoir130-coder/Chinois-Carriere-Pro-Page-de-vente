@@ -917,6 +917,10 @@ button, input { font-family: inherit; }
 
 .price-card.is-featured .price-note { color: rgba(255, 255, 255, 0.8); }
 
+/* Carte moins remplie que sa voisine : son contenu reste groupé et centré */
+.price-card.is-outline { justify-content: center; }
+.price-card.is-outline .price-note { flex-grow: 0; }
+
 .btn-price { width: 100%; padding: 16px 20px; font-size: 1.05rem; }
 
 /* Sur la carte bleue, le bouton s'inverse pour rester lisible */
